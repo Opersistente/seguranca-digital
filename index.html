@@ -3,1020 +3,477 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🛡️ Segurança Digital - Passo a Passo</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>FOX Turismo | Lista de Passageiros</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-        
+        :root {
+            color-scheme: light dark;
+            --primary: #0f67ff;
+            --primary-dark: #0b53cc;
+            --bg: #0b1220;
+            --surface: #0f172a;
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+            --accent: #22c55e;
+            --danger: #ef4444;
+        }
+
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
             min-height: 100vh;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at 20% 20%, rgba(15,103,255,0.15), transparent 30%),
+                        radial-gradient(circle at 80% 10%, rgba(34,197,94,0.12), transparent 25%),
+                        linear-gradient(135deg, #0b1220 0%, #0b1530 100%);
+            color: var(--text);
         }
-        
-        .step-card {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            transition: all 0.3s ease;
-            border: 3px solid transparent;
+
+        header {
+            padding: 32px 20px 12px;
+            text-align: center;
         }
-        
-        .step-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+
+        h1 {
+            margin: 0;
+            font-size: clamp(26px, 3vw, 36px);
+            letter-spacing: -0.5px;
         }
-        
-        .step-card.completed {
-            border-color: #10b981;
-            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+
+        p.lead {
+            color: var(--muted);
+            margin: 8px 0 0;
+            font-size: 16px;
         }
-        
-        .step-card.current {
-            border-color: #3b82f6;
-            background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
-            animation: pulse 2s ease-in-out infinite;
+
+        main {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 12px 20px 36px;
         }
-        
-        .step-card.locked {
-            opacity: 0.6;
-            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+
+        .grid {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
         }
-        
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3); }
-            50% { box-shadow: 0 20px 40px rgba(59, 130, 246, 0.5); }
+
+        .card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+            backdrop-filter: blur(8px);
         }
-        
-        .progress-bar {
-            background: linear-gradient(90deg, #10b981, #059669);
-            height: 8px;
-            border-radius: 4px;
-            transition: width 0.5s ease;
+
+        .highlight {
+            border: 1px solid rgba(15,103,255,0.35);
+            box-shadow: 0 20px 60px rgba(15,103,255,0.25);
         }
-        
-        .modal {
-            backdrop-filter: blur(10px);
-            background: rgba(0, 0, 0, 0.8);
-        }
-        
-        .modal-content {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            border-radius: 20px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
-        }
-        
-        .floating-particles {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            pointer-events: none;
-        }
-        
-        .particle {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
-            50% { transform: translateY(-100px) rotate(180deg); opacity: 1; }
-        }
-        
-        .step-number {
-            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
+
+        .section-title {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            font-weight: bold;
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+            gap: 10px;
+            margin: 0 0 14px;
+            font-size: 18px;
         }
-        
-        .step-number.completed {
-            background: linear-gradient(135deg, #10b981, #059669);
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15,103,255,0.18);
+            color: #dbeafe;
+            border: 1px solid rgba(15,103,255,0.35);
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 13px;
         }
-        
-        .step-number.locked {
-            background: linear-gradient(135deg, #9ca3af, #6b7280);
+
+        form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
         }
+
+        form input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.03);
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        form input:focus {
+            outline: 2px solid rgba(15,103,255,0.5);
+            border-color: rgba(15,103,255,0.6);
+            box-shadow: 0 0 0 4px rgba(15,103,255,0.18);
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 12px 30px rgba(15,103,255,0.35);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.16);
+            color: var(--text);
+        }
+
+        .btn-danger {
+            background: rgba(239,68,68,0.9);
+            color: white;
+            box-shadow: 0 10px 25px rgba(239,68,68,0.35);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 16px 40px rgba(15,103,255,0.35);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        th, td {
+            padding: 12px 10px;
+            text-align: left;
+        }
+
+        th {
+            color: var(--muted);
+            font-size: 13px;
+            letter-spacing: 0.2px;
+        }
+
+        tr {
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        tr:last-child {
+            border-bottom: none;
+        }
+
+        .badge {
+            background: rgba(34,197,94,0.14);
+            color: #bbf7d0;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 13px;
+            border: 1px solid rgba(34,197,94,0.25);
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .muted { color: var(--muted); }
+
+        .hero-card {
+            padding: 20px;
+            background: linear-gradient(120deg, rgba(15,103,255,0.25), rgba(34,197,94,0.20));
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 16px;
+            box-shadow: 0 18px 45px rgba(0,0,0,0.3);
+        }
+
+        .hero-card h2 {
+            margin: 0 0 6px;
+            font-size: 20px;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .message {
+            margin: 8px 0 0;
+            font-size: 14px;
+        }
+
+        .message.success { color: #86efac; }
+        .message.error { color: #fca5a5; }
     </style>
 </head>
 <body>
-    <!-- Floating Particles Background -->
-    <div class="floating-particles">
-        <div class="particle" style="left: 10%; animation-delay: 0s; width: 4px; height: 4px;"></div>
-        <div class="particle" style="left: 20%; animation-delay: 1s; width: 6px; height: 6px;"></div>
-        <div class="particle" style="left: 30%; animation-delay: 2s; width: 3px; height: 3px;"></div>
-        <div class="particle" style="left: 40%; animation-delay: 3s; width: 5px; height: 5px;"></div>
-        <div class="particle" style="left: 50%; animation-delay: 4s; width: 4px; height: 4px;"></div>
-        <div class="particle" style="left: 60%; animation-delay: 5s; width: 6px; height: 6px;"></div>
-        <div class="particle" style="left: 70%; animation-delay: 0.5s; width: 3px; height: 3px;"></div>
-        <div class="particle" style="left: 80%; animation-delay: 1.5s; width: 5px; height: 5px;"></div>
-        <div class="particle" style="left: 90%; animation-delay: 2.5s; width: 4px; height: 4px;"></div>
-    </div>
+    <header>
+        <p class="pill">FOX Turismo · Gestão rápida</p>
+        <h1>Lista de Passageiros</h1>
+        <p class="lead">Inclua, altere, exclua e exporte os dados sem complicação.</p>
+    </header>
 
-    <div class="container mx-auto px-4 py-8 max-w-6xl relative z-10">
-        <!-- Header -->
-        <div class="text-center mb-8">
-            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg">
-                🛡️ Segurança Digital
-            </h1>
-            <p class="text-xl md:text-2xl text-blue-100 mb-6 drop-shadow">
-                Proteja seu celular em 8 passos simples
-            </p>
-        </div>
-
-        <!-- Progress Overview -->
-        <div class="bg-white bg-opacity-20 backdrop-blur-sm rounded-2xl p-6 mb-8 border border-white border-opacity-30">
-            <div class="flex items-center justify-between mb-4">
-                <h2 class="text-2xl font-bold text-white">Seu Progresso</h2>
-                <div class="text-white">
-                    <span id="completedCount" class="text-3xl font-bold">0</span>
-                    <span class="text-lg">/ 8 passos</span>
+    <main>
+        <div class="hero-card">
+            <div class="toolbar">
+                <div>
+                    <h2>Formulário de Lista de Passageiros</h2>
+                    <p class="muted">Use o formulário para manter os dados sempre atualizados.</p>
                 </div>
-            </div>
-            <div class="bg-white bg-opacity-30 rounded-full h-4 mb-4">
-                <div id="progressBar" class="progress-bar h-4 rounded-full" style="width: 0%"></div>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="text-center text-white">
-                    <div class="text-2xl font-bold" id="progressPercent">0%</div>
-                    <div class="text-sm opacity-80">Completo</div>
-                </div>
-                <div class="text-center text-white">
-                    <div class="text-2xl font-bold" id="securityLevel">Iniciante</div>
-                    <div class="text-sm opacity-80">Nível</div>
-                </div>
-                <div class="text-center text-white">
-                    <div class="text-2xl font-bold">2h</div>
-                    <div class="text-sm opacity-80">Tempo Total</div>
-                </div>
-                <div class="text-center text-white">
-                    <div class="text-2xl font-bold">🏆</div>
-                    <div class="text-sm opacity-80">Certificação</div>
+                <div class="hero-actions">
+                    <span class="badge" id="passengerCount">0 passageiros</span>
+                    <button class="btn-primary" onclick="document.getElementById('nome').focus()">Acessar formulário</button>
                 </div>
             </div>
         </div>
 
-        <!-- Steps Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            
-            <!-- Step 1: Senhas Seguras -->
-            <div class="step-card p-6 cursor-pointer" id="step-1" onclick="openStep(1)">
-                <div class="flex items-start space-x-4">
-                    <div class="step-number" id="number-1">1</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">🔐 Senhas Seguras</h3>
-                        <p class="text-gray-600 mb-3">Configure senhas fortes e bloqueio de tela</p>
-                        <div class="flex items-center space-x-3 text-sm">
-                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded">⏱️ 15 min</span>
-                            <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded">🔥 Crítico</span>
-                        </div>
-                    </div>
+        <div class="grid" style="margin-top: 16px;">
+            <section class="card highlight">
+                <div class="section-title">
+                    <span class="pill">Cadastrar / Editar</span>
+                    <strong>Passageiro</strong>
                 </div>
-            </div>
+                <form id="passengerForm">
+                    <div style="margin-bottom: 14px;">
+                        <label for="nome">Nome completo</label>
+                        <input id="nome" name="nome" type="text" placeholder="Digite o nome" required>
+                    </div>
+                    <div style="margin-bottom: 6px;">
+                        <label for="cpf">CPF (somente números)</label>
+                        <input id="cpf" name="cpf" type="text" inputmode="numeric" pattern="[0-9]{11}" maxlength="14" placeholder="000.000.000-00" required>
+                    </div>
+                    <div class="actions">
+                        <button type="submit" class="btn-primary" id="submitButton">Adicionar passageiro</button>
+                        <button type="button" class="btn-secondary" id="cancelEdit" style="display:none;">Cancelar edição</button>
+                    </div>
+                    <p class="message" id="formMessage"></p>
+                </form>
+            </section>
 
-            <!-- Step 2: Autenticação 2FA -->
-            <div class="step-card p-6 cursor-pointer" id="step-2" onclick="openStep(2)">
-                <div class="flex items-start space-x-4">
-                    <div class="step-number" id="number-2">2</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">🔒 Autenticação 2FA</h3>
-                        <p class="text-gray-600 mb-3">Adicione segunda camada de proteção</p>
-                        <div class="flex items-center space-x-3 text-sm">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">⏱️ 20 min</span>
-                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded">🛡️ Essencial</span>
-                        </div>
-                    </div>
+            <section class="card">
+                <div class="section-title">
+                    <span class="pill">Lista</span>
+                    <strong>Passageiros ativos</strong>
                 </div>
-            </div>
-
-            <!-- Step 3: Atualizações -->
-            <div class="step-card p-6 cursor-pointer" id="step-3" onclick="openStep(3)">
-                <div class="flex items-start space-x-4">
-                    <div class="step-number" id="number-3">3</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">🔄 Atualizações</h3>
-                        <p class="text-gray-600 mb-3">Mantenha sistema e apps atualizados</p>
-                        <div class="flex items-center space-x-3 text-sm">
-                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded">⏱️ 10 min</span>
-                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded">⚡ Importante</span>
-                        </div>
-                    </div>
+                <div class="toolbar">
+                    <p class="muted" id="listHint">Nenhum passageiro cadastrado ainda.</p>
+                    <button class="btn-secondary" id="exportCsv" disabled>Gerar CSV</button>
                 </div>
-            </div>
-
-            <!-- Step 4: Configurações de Privacidade -->
-            <div class="step-card p-6 cursor-pointer" id="step-4" onclick="openStep(4)">
-                <div class="flex items-start space-x-4">
-                    <div class="step-number" id="number-4">4</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">🔐 Privacidade</h3>
-                        <p class="text-gray-600 mb-3">Configure permissões e privacidade</p>
-                        <div class="flex items-center space-x-3 text-sm">
-                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded">⏱️ 25 min</span>
-                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded">🔒 Privacidade</span>
-                        </div>
-                    </div>
+                <div style="overflow-x: auto;">
+                    <table aria-label="Tabela de passageiros">
+                        <thead>
+                            <tr>
+                                <th style="width:40%;">Nome</th>
+                                <th style="width:30%;">CPF</th>
+                                <th style="width:30%;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="passengerBody">
+                            <tr id="emptyState">
+                                <td colspan="3" class="muted">Adicione passageiros para ver a lista aqui.</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-            </div>
-
-            <!-- Step 5: Wi-Fi Seguro -->
-            <div class="step-card p-6 cursor-pointer" id="step-5" onclick="openStep(5)">
-                <div class="flex items-start space-x-4">
-                    <div class="step-number" id="number-5">5</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">📶 Wi-Fi Seguro</h3>
-                        <p class="text-gray-600 mb-3">Proteja-se em redes públicas</p>
-                        <div class="flex items-center space-x-3 text-sm">
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">⏱️ 20 min</span>
-                            <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded">📡 Conexão</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Step 6: Backup de Dados -->
-            <div class="step-card p-6 cursor-pointer" id="step-6" onclick="openStep(6)">
-                <div class="flex items-start space-x-4">
-                    <div class="step-number" id="number-6">6</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">💾 Backup</h3>
-                        <p class="text-gray-600 mb-3">Configure backup automático</p>
-                        <div class="flex items-center space-x-3 text-sm">
-                            <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded">⏱️ 15 min</span>
-                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded">💾 Proteção</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Step 7: Antivírus -->
-            <div class="step-card p-6 cursor-pointer" id="step-7" onclick="openStep(7)">
-                <div class="flex items-start space-x-4">
-                    <div class="step-number" id="number-7">7</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">🛡️ Antivírus</h3>
-                        <p class="text-gray-600 mb-3">Instale proteção contra malware</p>
-                        <div class="flex items-center space-x-3 text-sm">
-                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded">⏱️ 15 min</span>
-                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded">🛡️ Proteção</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Step 8: Monitoramento -->
-            <div class="step-card p-6 cursor-pointer" id="step-8" onclick="openStep(8)">
-                <div class="flex items-start space-x-4">
-                    <div class="step-number" id="number-8">8</div>
-                    <div class="flex-1">
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">📊 Monitoramento</h3>
-                        <p class="text-gray-600 mb-3">Configure alertas de segurança</p>
-                        <div class="flex items-center space-x-3 text-sm">
-                            <span class="bg-pink-100 text-pink-800 px-2 py-1 rounded">⏱️ 10 min</span>
-                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded">📊 Monitorar</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </section>
         </div>
-
-        <!-- Emergency Button -->
-        <div class="text-center mb-8">
-            <button onclick="showEmergencyTips()" class="bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg transform transition-all hover:scale-105">
-                🆘 Dicas de Emergência
-            </button>
-        </div>
-
-        <!-- Threat Awareness -->
-        <div class="step-card p-6 mb-8">
-            <h3 class="text-2xl font-bold text-red-600 mb-4 text-center">🚨 Por que Proteger Seu Celular?</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="text-center p-4 bg-red-50 rounded-lg">
-                    <div class="text-4xl mb-3">📱</div>
-                    <h4 class="font-bold text-red-700 mb-2">Dados Pessoais</h4>
-                    <p class="text-sm text-red-600">
-                        Fotos íntimas, conversas privadas, documentos e localização podem ser roubados e usados para chantagem.
-                    </p>
-                </div>
-                <div class="text-center p-4 bg-orange-50 rounded-lg">
-                    <div class="text-4xl mb-3">💳</div>
-                    <h4 class="font-bold text-orange-700 mb-2">Dinheiro</h4>
-                    <p class="text-sm text-orange-600">
-                        Apps bancários desprotegidos podem resultar em roubo de dinheiro, PIX fraudulentos e compras não autorizadas.
-                    </p>
-                </div>
-                <div class="text-center p-4 bg-yellow-50 rounded-lg">
-                    <div class="text-4xl mb-3">🎭</div>
-                    <h4 class="font-bold text-yellow-700 mb-2">Identidade</h4>
-                    <p class="text-sm text-yellow-600">
-                        Criminosos podem se passar por você, aplicar golpes em seus contatos e danificar sua reputação.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Step Modal -->
-    <div id="stepModal" class="modal fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-        <div class="modal-content max-w-4xl w-full max-h-screen overflow-y-auto">
-            <div id="stepContent">
-                <!-- Step content will be loaded here -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Emergency Modal -->
-    <div id="emergencyModal" class="modal fixed inset-0 z-50 hidden flex items-center justify-center p-4">
-        <div class="modal-content max-w-2xl w-full">
-            <div class="p-6">
-                <div class="flex items-center justify-between mb-6">
-                    <h2 class="text-2xl font-bold text-red-600">🆘 Dicas de Emergência</h2>
-                    <button onclick="closeEmergency()" class="text-gray-500 hover:text-gray-700 text-2xl">×</button>
-                </div>
-                
-                <div class="space-y-4">
-                    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
-                        <h3 class="font-bold text-red-800 mb-2">📱 Celular Roubado/Perdido</h3>
-                        <ul class="text-red-700 text-sm space-y-1">
-                            <li>• Acesse find.google.com (Android) ou icloud.com/find (iPhone)</li>
-                            <li>• Bloqueie o dispositivo remotamente</li>
-                            <li>• Apague dados se necessário</li>
-                            <li>• Mude senhas de contas importantes</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="bg-orange-50 border border-orange-200 rounded-lg p-4">
-                        <h3 class="font-bold text-orange-800 mb-2">🦠 Suspeita de Vírus</h3>
-                        <ul class="text-orange-700 text-sm space-y-1">
-                            <li>• Desconecte da internet imediatamente</li>
-                            <li>• Execute verificação completa do antivírus</li>
-                            <li>• Remova apps suspeitos instalados recentemente</li>
-                            <li>• Mude senhas após limpeza</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                        <h3 class="font-bold text-yellow-800 mb-2">💳 Transação Suspeita</h3>
-                        <ul class="text-yellow-700 text-sm space-y-1">
-                            <li>• Bloqueie cartões imediatamente</li>
-                            <li>• Entre em contato com o banco</li>
-                            <li>• Mude senhas bancárias</li>
-                            <li>• Monitore extratos diariamente</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="mt-6 text-center">
-                    <button onclick="closeEmergency()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-bold">
-                        Entendi!
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+    </main>
 
     <script>
-        // Game State
-        let gameState = {
-            completedSteps: [],
-            currentStep: 1,
-            totalSteps: 8
-        };
+        const passengers = [];
+        let editingIndex = null;
 
-        // Step Data
-        const steps = {
-            1: {
-                title: "🔐 Senhas Seguras",
-                subtitle: "Crie e gerencie senhas fortes para todas suas contas",
-                time: "15 minutos",
-                difficulty: "Iniciante",
-                importance: "CRÍTICO - 89% dos ataques começam com senhas fracas",
-                examples: [
-                    "📱 Caso Real: Maria teve WhatsApp clonado porque usava '123456' como senha",
-                    "💳 Exemplo: João perdeu R$ 3.000 do banco porque usava a mesma senha em tudo",
-                    "🎯 Ataque: Hackers testam senhas comuns como '123456', 'senha123', datas de nascimento"
-                ],
-                tutorial: `
-                    <div class="space-y-6">
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-red-800 mb-4">1. 🔐 Configurar Bloqueio de Tela Seguro</h4>
-                            <div class="bg-yellow-50 border border-yellow-200 rounded p-4 mb-4">
-                                <p class="text-sm text-yellow-800"><strong>⚠️ Por que fazer:</strong> Sem bloqueio de tela, qualquer pessoa pode acessar seus dados se pegar seu celular por alguns segundos.</p>
-                            </div>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Vá em <strong>Configurações > Segurança > Bloqueio de tela</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Escolha <strong>PIN</strong> (6 dígitos) ou <strong>Senha</strong> (alfanumérica)</span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">❌</span>
-                                    <span><strong>EVITE:</strong> 123456, 000000, sua data de nascimento, ano atual</span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">✅</span>
-                                    <span><strong>USE:</strong> Combinação aleatória que só você sabe</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-red-800 mb-4">2. 👆 Ativar Autenticação Biométrica</h4>
-                            <div class="bg-blue-50 border border-blue-200 rounded p-4 mb-4">
-                                <p class="text-sm text-blue-800"><strong>💡 Vantagem:</strong> Biometria é mais rápida que digitar senha e impossível de ser copiada por quem te observa.</p>
-                            </div>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Em <strong>Configurações > Segurança > Impressão digital</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Cadastre pelo menos <strong>2 dedos diferentes</strong> (indicador e polegar)</span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">3</span>
-                                    <span>Teste o reconhecimento <strong>10 vezes</strong> para garantir que funciona</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-red-800 mb-4">3. 🗝️ Configurar Gerenciador de Senhas</h4>
-                            <div class="bg-red-50 border border-red-200 rounded p-4 mb-4">
-                                <p class="text-sm text-red-800"><strong>🚨 CRÍTICO:</strong> 65% das pessoas usam a mesma senha em várias contas. Se uma vaza, todas ficam vulneráveis!</p>
-                            </div>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Baixe <strong>Google Password Manager</strong> (gratuito) ou <strong>Bitwarden</strong> (gratuito)</span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Crie uma senha mestra <strong>única e forte</strong> (mínimo 12 caracteres)</span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">💡</span>
-                                    <span><strong>Exemplo:</strong> "MeuCelular2024!Seguro#" (fácil de lembrar, difícil de quebrar)</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            2: {
-                title: "🔒 Autenticação de Dois Fatores (2FA)",
-                subtitle: "Adicione uma camada extra de segurança às suas contas",
-                time: "20 minutos",
-                difficulty: "Iniciante",
-                importance: "ESSENCIAL - Bloqueia 99.9% dos ataques automatizados",
-                examples: [
-                    "🚨 Caso Real: Ana evitou ter Instagram hackeado graças ao 2FA",
-                    "💰 Proteção: Mesmo com senha vazada, criminoso não consegue entrar sem seu celular",
-                    "📊 Estatística: Contas com 2FA são 100x mais seguras"
-                ],
-                tutorial: `
-                    <div class="space-y-6">
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-orange-800 mb-4">1. 📱 Instalar App Autenticador</h4>
-                            <div class="bg-orange-50 border border-orange-200 rounded p-4 mb-4">
-                                <p class="text-sm text-orange-800"><strong>🛡️ Como funciona:</strong> Mesmo que hackers tenham sua senha, precisariam do seu celular físico para entrar.</p>
-                            </div>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Baixe <strong>Google Authenticator</strong> ou <strong>Microsoft Authenticator</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Abra o app e <strong>permita notificações</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">⚠️</span>
-                                    <span><strong>IMPORTANTE:</strong> Anote os códigos de recuperação em papel</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-orange-800 mb-4">2. 🔐 Configurar 2FA no Google</h4>
-                            <div class="bg-red-50 border border-red-200 rounded p-4 mb-4">
-                                <p class="text-sm text-red-800"><strong>🎯 Por que começar aqui:</strong> Sua conta Google controla Gmail, YouTube, Play Store, Fotos. Se for hackeada, perde tudo!</p>
-                            </div>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Acesse <strong>myaccount.google.com</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Vá em <strong>Segurança > Verificação em duas etapas</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">3</span>
-                                    <span>Escolha <strong>App autenticador</strong> (mais seguro que SMS)</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-orange-800 mb-4">3. 📱 Configurar em Apps Importantes</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div class="bg-green-50 border border-green-200 rounded p-3">
-                                    <h5 class="font-bold text-green-800 mb-2">📱 WhatsApp</h5>
-                                    <p class="text-sm text-green-700">Configurações > Conta > Verificação em duas etapas</p>
-                                </div>
-                                <div class="bg-pink-50 border border-pink-200 rounded p-3">
-                                    <h5 class="font-bold text-pink-800 mb-2">📸 Instagram</h5>
-                                    <p class="text-sm text-pink-700">Configurações > Segurança > Autenticação de dois fatores</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            3: {
-                title: "🔄 Atualizações de Sistema",
-                subtitle: "Mantenha seu sistema e aplicativos sempre atualizados",
-                time: "10 minutos",
-                difficulty: "Fácil",
-                importance: "IMPORTANTE - Corrige vulnerabilidades de segurança",
-                examples: [
-                    "🔒 Proteção: Atualizações corrigem falhas que hackers exploram",
-                    "📊 Estatística: 60% dos ataques exploram vulnerabilidades já corrigidas",
-                    "⚡ Benefício: Além de segurança, melhora performance e bateria"
-                ],
-                tutorial: `
-                    <div class="space-y-6">
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-green-800 mb-4">1. 🔄 Ativar Atualizações Automáticas do Sistema</h4>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Vá em <strong>Configurações > Atualização de software</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Ative <strong>Download automático</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">3</span>
-                                    <span>Configure para <strong>Wi-Fi apenas</strong> (economiza dados)</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-green-800 mb-4">2. 📱 Configurar Atualizações de Apps</h4>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Abra a <strong>Play Store</strong> (Android) ou <strong>App Store</strong> (iPhone)</span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Vá em <strong>Configurações > Atualização automática de apps</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">3</span>
-                                    <span>Escolha <strong>Apenas via Wi-Fi</strong></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            4: {
-                title: "🔐 Configurações de Privacidade",
-                subtitle: "Configure permissões e proteja seus dados pessoais",
-                time: "25 minutos",
-                difficulty: "Intermediário",
-                importance: "CRÍTICO - Controla quem acessa seus dados",
-                examples: [
-                    "📍 Localização: Apps podem rastrear onde você vai e vender esses dados",
-                    "🎤 Microfone: Apps maliciosos podem gravar conversas sem você saber",
-                    "📷 Câmera: Proteja-se de apps que podem tirar fotos secretamente"
-                ],
-                tutorial: `
-                    <div class="space-y-6">
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-purple-800 mb-4">1. 📍 Controlar Permissões de Localização</h4>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Vá em <strong>Configurações > Privacidade > Localização</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Revise cada app e mude para <strong>"Apenas durante o uso"</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">❌</span>
-                                    <span>Desative localização para apps que não precisam (jogos, calculadora, etc.)</span>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-purple-800 mb-4">2. 🎤 Gerenciar Acesso ao Microfone</h4>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Em <strong>Configurações > Privacidade > Microfone</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-green-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">✅</span>
-                                    <span>Permita apenas para: WhatsApp, chamadas, gravador de voz</span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">❌</span>
-                                    <span>Bloqueie para: jogos, apps de compras, redes sociais desnecessárias</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            5: {
-                title: "📶 Wi-Fi Seguro",
-                subtitle: "Proteja-se ao usar redes Wi-Fi públicas",
-                time: "20 minutos",
-                difficulty: "Intermediário",
-                importance: "ESSENCIAL - Wi-Fi público é porta de entrada para hackers",
-                examples: [
-                    "☕ Perigo: Wi-Fi de cafés pode ser monitorado por criminosos",
-                    "🏪 Risco: Redes abertas permitem roubo de senhas e dados",
-                    "🎯 Ataque: Hackers criam redes falsas para capturar informações"
-                ],
-                tutorial: `
-                    <div class="space-y-6">
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-blue-800 mb-4">1. 🔒 Configurar Wi-Fi Seguro</h4>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Vá em <strong>Configurações > Wi-Fi</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Desative <strong>"Conectar automaticamente"</strong> para redes abertas</span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">⚠️</span>
-                                    <span>NUNCA se conecte a redes sem senha ou com nomes suspeitos</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            6: {
-                title: "💾 Backup de Dados",
-                subtitle: "Configure backup automático para proteger suas informações",
-                time: "15 minutos",
-                difficulty: "Fácil",
-                importance: "CRÍTICO - Protege contra perda total de dados",
-                examples: [
-                    "📱 Cenário: Celular roubado, mas fotos e contatos salvos na nuvem",
-                    "💔 Tragédia evitada: Backup salvou anos de memórias familiares",
-                    "🔄 Praticidade: Troca de celular sem perder nada"
-                ],
-                tutorial: `
-                    <div class="space-y-6">
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-indigo-800 mb-4">1. ☁️ Configurar Backup na Nuvem</h4>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Vá em <strong>Configurações > Backup</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Ative <strong>Backup automático</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">3</span>
-                                    <span>Configure para <strong>apenas Wi-Fi</strong> (economiza dados móveis)</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            7: {
-                title: "🛡️ Proteção Antivírus",
-                subtitle: "Instale e configure proteção contra malware",
-                time: "15 minutos",
-                difficulty: "Fácil",
-                importance: "IMPORTANTE - Detecta e remove ameaças",
-                examples: [
-                    "🦠 Proteção: Detecta apps maliciosos antes que causem danos",
-                    "🔍 Monitoramento: Verifica downloads e instalações suspeitas",
-                    "🚨 Alerta: Avisa sobre sites e links perigosos"
-                ],
-                tutorial: `
-                    <div class="space-y-6">
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-yellow-800 mb-4">1. 🛡️ Instalar Antivírus Confiável</h4>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Baixe <strong>Avast Mobile Security</strong> ou <strong>Bitdefender</strong> (gratuitos)</span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Execute <strong>verificação completa</strong> do sistema</span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">3</span>
-                                    <span>Ative <strong>proteção em tempo real</strong></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `
-            },
-            8: {
-                title: "📊 Monitoramento de Segurança",
-                subtitle: "Configure alertas e monitore atividades suspeitas",
-                time: "10 minutos",
-                difficulty: "Intermediário",
-                importance: "ÚTIL - Detecta atividades suspeitas rapidamente",
-                examples: [
-                    "🚨 Alerta: Notificação de login suspeito em outra cidade",
-                    "📧 Monitoramento: Aviso se email aparecer em vazamentos",
-                    "📱 Controle: Histórico de dispositivos conectados às suas contas"
-                ],
-                tutorial: `
-                    <div class="space-y-6">
-                        <div class="bg-white p-6 rounded-lg shadow-sm">
-                            <h4 class="font-bold text-pink-800 mb-4">1. 🔔 Configurar Alertas de Segurança</h4>
-                            <div class="space-y-3">
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">1</span>
-                                    <span>Acesse <strong>myaccount.google.com</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">2</span>
-                                    <span>Vá em <strong>Segurança > Alertas de segurança</strong></span>
-                                </div>
-                                <div class="flex items-start space-x-3">
-                                    <span class="bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm font-bold">3</span>
-                                    <span>Ative <strong>todas as notificações</strong> de atividade suspeita</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                `
-            }
-        };
+        const form = document.getElementById('passengerForm');
+        const nomeInput = document.getElementById('nome');
+        const cpfInput = document.getElementById('cpf');
+        const passengerBody = document.getElementById('passengerBody');
+        const emptyState = document.getElementById('emptyState');
+        const formMessage = document.getElementById('formMessage');
+        const passengerCount = document.getElementById('passengerCount');
+        const exportButton = document.getElementById('exportCsv');
+        const listHint = document.getElementById('listHint');
+        const submitButton = document.getElementById('submitButton');
+        const cancelEdit = document.getElementById('cancelEdit');
 
-        // Initialize game
-        function initGame() {
-            updateGameState();
-            updateUI();
+        function sanitizeCpf(value) {
+            return value.replace(/\D/g, '').slice(0, 11);
         }
 
-        // Open step modal
-        function openStep(stepNumber) {
-            // Check if step is unlocked
-            if (stepNumber > gameState.currentStep) {
-                alert(`🔒 Complete o Passo ${stepNumber - 1} primeiro!`);
+        function formatCpf(value) {
+            const digits = sanitizeCpf(value);
+            if (digits.length !== 11) return digits;
+            return `${digits.slice(0,3)}.${digits.slice(3,6)}.${digits.slice(6,9)}-${digits.slice(9)}`;
+        }
+
+        cpfInput.addEventListener('input', () => {
+            cpfInput.value = formatCpf(cpfInput.value);
+        });
+
+        function setMessage(text, type = 'success') {
+            formMessage.textContent = text;
+            formMessage.className = `message ${type}`;
+        }
+
+        function resetMessage() {
+            formMessage.textContent = '';
+            formMessage.className = 'message';
+        }
+
+        function updateCount() {
+            const total = passengers.length;
+            passengerCount.textContent = total === 1 ? '1 passageiro' : `${total} passageiros`;
+            exportButton.disabled = total === 0;
+            listHint.textContent = total === 0 ? 'Nenhum passageiro cadastrado ainda.' : 'Clique em editar ou excluir para ajustar a lista.';
+        }
+
+        function renderList() {
+            passengerBody.innerHTML = '';
+
+            if (passengers.length === 0) {
+                passengerBody.appendChild(emptyState);
                 return;
             }
 
-            const step = steps[stepNumber];
-            if (!step) {
-                alert('Passo em desenvolvimento! 🚧');
+            passengers.forEach((p, index) => {
+                const row = document.createElement('tr');
+
+                const nameCell = document.createElement('td');
+                nameCell.textContent = p.nome;
+                row.appendChild(nameCell);
+
+                const cpfCell = document.createElement('td');
+                cpfCell.textContent = formatCpf(p.cpf);
+                row.appendChild(cpfCell);
+
+                const actionsCell = document.createElement('td');
+                actionsCell.style.display = 'flex';
+                actionsCell.style.gap = '8px';
+                actionsCell.style.flexWrap = 'wrap';
+
+                const editButton = document.createElement('button');
+                editButton.textContent = 'Editar';
+                editButton.className = 'btn-secondary';
+                editButton.onclick = () => startEdit(index);
+
+                const deleteButton = document.createElement('button');
+                deleteButton.textContent = 'Excluir';
+                deleteButton.className = 'btn-danger';
+                deleteButton.onclick = () => removePassenger(index);
+
+                actionsCell.appendChild(editButton);
+                actionsCell.appendChild(deleteButton);
+                row.appendChild(actionsCell);
+
+                passengerBody.appendChild(row);
+            });
+        }
+
+        function resetForm() {
+            form.reset();
+            editingIndex = null;
+            submitButton.textContent = 'Adicionar passageiro';
+            cancelEdit.style.display = 'none';
+            resetMessage();
+        }
+
+        function startEdit(index) {
+            const passenger = passengers[index];
+            nomeInput.value = passenger.nome;
+            cpfInput.value = formatCpf(passenger.cpf);
+            editingIndex = index;
+            submitButton.textContent = 'Salvar alterações';
+            cancelEdit.style.display = 'inline-flex';
+            setMessage('Editando passageiro selecionado.', 'success');
+        }
+
+        function removePassenger(index) {
+            passengers.splice(index, 1);
+            resetForm();
+            renderList();
+            updateCount();
+            setMessage('Passageiro removido com sucesso.', 'success');
+        }
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const nome = nomeInput.value.trim();
+            const cpf = sanitizeCpf(cpfInput.value);
+
+            if (!nome || cpf.length !== 11) {
+                setMessage('Informe um nome e um CPF válido com 11 dígitos.', 'error');
                 return;
             }
 
-            const modal = document.getElementById('stepModal');
-            const content = document.getElementById('stepContent');
-            
-            content.innerHTML = `
-                <div class="p-6">
-                    <!-- Header -->
-                    <div class="flex items-center justify-between mb-6">
-                        <div class="flex items-center space-x-4">
-                            <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white text-2xl">
-                                ${step.title.split(' ')[0]}
-                            </div>
-                            <div>
-                                <h2 class="text-3xl font-bold text-gray-900">${step.title}</h2>
-                                <p class="text-gray-600">${step.subtitle}</p>
-                                <div class="flex items-center space-x-4 mt-2">
-                                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">⏱️ ${step.time}</span>
-                                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">📊 ${step.difficulty}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <button onclick="closeStep()" class="text-gray-500 hover:text-gray-700 text-3xl font-bold">×</button>
-                    </div>
-                    
-                    <!-- Importance Banner -->
-                    <div class="bg-gradient-to-r from-red-50 to-orange-50 border border-red-200 rounded-xl p-6 mb-6">
-                        <h3 class="font-bold text-red-800 mb-3 text-lg">🚨 Por que isso é CRÍTICO?</h3>
-                        <p class="text-red-700 font-medium mb-4">${step.importance}</p>
-                        <div class="space-y-3">
-                            ${step.examples.map(example => `
-                                <div class="bg-white bg-opacity-70 rounded-lg p-3">
-                                    <p class="text-sm text-red-600">${example}</p>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                    
-                    <!-- Tutorial Content -->
-                    <div class="bg-gray-50 rounded-xl p-6 mb-6">
-                        <h4 class="font-bold text-gray-800 mb-4 text-xl">📋 Tutorial Passo a Passo:</h4>
-                        ${step.tutorial}
-                    </div>
-                    
-                    <!-- Action Buttons -->
-                    <div class="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0 bg-gray-50 rounded-xl p-6">
-                        <button onclick="completeStep(${stepNumber})" 
-                                class="w-full sm:w-auto bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-lg">
-                            ✅ Passo Completo!
-                        </button>
-                        <div class="text-center">
-                            <div class="text-sm text-gray-500">Passo ${stepNumber} de ${gameState.totalSteps}</div>
-                            <div class="text-lg font-bold text-gray-700">${step.time}</div>
-                        </div>
-                    </div>
-                </div>
-            `;
-            
-            modal.classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
+            const passengerData = { nome, cpf };
 
-        // Close step modal
-        function closeStep() {
-            document.getElementById('stepModal').classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-
-        // Complete step
-        function completeStep(stepNumber) {
-            if (!gameState.completedSteps.includes(stepNumber)) {
-                gameState.completedSteps.push(stepNumber);
-                
-                // Unlock next step
-                if (stepNumber === gameState.currentStep && gameState.currentStep < gameState.totalSteps) {
-                    gameState.currentStep++;
-                }
-                
-                // Save progress
-                localStorage.setItem('securityGameState', JSON.stringify(gameState));
-                
-                // Update UI
-                updateGameState();
-                updateUI();
-                
-                // Show success message
-                showSuccessMessage(stepNumber);
-            }
-            
-            closeStep();
-        }
-
-        // Show success message
-        function showSuccessMessage(stepNumber) {
-            // Create success overlay
-            const overlay = document.createElement('div');
-            overlay.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center';
-            overlay.innerHTML = `
-                <div class="bg-white rounded-2xl p-8 text-center max-w-md mx-4 transform animate-bounce">
-                    <div class="text-6xl mb-4">🎉</div>
-                    <h3 class="text-2xl font-bold text-green-600 mb-2">Passo Completo!</h3>
-                    <p class="text-gray-600 mb-4">Você completou o Passo ${stepNumber}!</p>
-                    <div class="text-4xl mb-4">⭐⭐⭐</div>
-                    <button onclick="this.parentElement.parentElement.remove()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-bold">
-                        Continuar!
-                    </button>
-                </div>
-            `;
-            
-            document.body.appendChild(overlay);
-            
-            // Auto remove after 3 seconds
-            setTimeout(() => {
-                if (overlay.parentElement) {
-                    overlay.remove();
-                }
-            }, 3000);
-        }
-
-        // Update game state
-        function updateGameState() {
-            // Load saved progress
-            const saved = localStorage.getItem('securityGameState');
-            if (saved) {
-                gameState = { ...gameState, ...JSON.parse(saved) };
-            }
-        }
-
-        // Update UI elements
-        function updateUI() {
-            // Update stats
-            document.getElementById('completedCount').textContent = gameState.completedSteps.length;
-            
-            const progressPercent = Math.round((gameState.completedSteps.length / gameState.totalSteps) * 100);
-            document.getElementById('progressPercent').textContent = progressPercent + '%';
-            document.getElementById('progressBar').style.width = progressPercent + '%';
-            
-            // Update security level
-            const securityLevel = document.getElementById('securityLevel');
-            if (progressPercent === 100) {
-                securityLevel.textContent = 'Mestre';
-                securityLevel.className = 'text-2xl font-bold text-yellow-600';
-            } else if (progressPercent >= 75) {
-                securityLevel.textContent = 'Avançado';
-                securityLevel.className = 'text-2xl font-bold text-purple-600';
-            } else if (progressPercent >= 50) {
-                securityLevel.textContent = 'Intermediário';
-                securityLevel.className = 'text-2xl font-bold text-blue-600';
+            if (editingIndex !== null) {
+                passengers[editingIndex] = passengerData;
+                setMessage('Passageiro atualizado com sucesso.', 'success');
             } else {
-                securityLevel.textContent = 'Iniciante';
-                securityLevel.className = 'text-2xl font-bold text-green-600';
+                passengers.push(passengerData);
+                setMessage('Passageiro incluído na lista.', 'success');
             }
-            
-            // Update step cards
-            updateStepCards();
-        }
 
-        // Update step card states
-        function updateStepCards() {
-            for (let i = 1; i <= gameState.totalSteps; i++) {
-                const stepCard = document.getElementById(`step-${i}`);
-                const stepNumber = document.getElementById(`number-${i}`);
-                
-                if (!stepCard || !stepNumber) continue;
-                
-                // Remove all state classes
-                stepCard.classList.remove('completed', 'current', 'locked');
-                stepNumber.classList.remove('completed', 'locked');
-                
-                if (gameState.completedSteps.includes(i)) {
-                    stepCard.classList.add('completed');
-                    stepNumber.classList.add('completed');
-                    stepNumber.innerHTML = '✓';
-                } else if (i === gameState.currentStep) {
-                    stepCard.classList.add('current');
-                    stepNumber.innerHTML = i;
-                } else if (i > gameState.currentStep) {
-                    stepCard.classList.add('locked');
-                    stepNumber.classList.add('locked');
-                    stepNumber.innerHTML = '🔒';
-                } else {
-                    stepNumber.innerHTML = i;
-                }
-            }
-        }
-
-        // Show emergency tips
-        function showEmergencyTips() {
-            document.getElementById('emergencyModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        // Close emergency modal
-        function closeEmergency() {
-            document.getElementById('emergencyModal').classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-
-        // Initialize game when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            initGame();
+            resetForm();
+            renderList();
+            updateCount();
         });
 
-        // Add click handlers for modal backgrounds
-        document.getElementById('stepModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeStep();
-            }
+        cancelEdit.addEventListener('click', () => {
+            resetForm();
+            setMessage('Edição cancelada.', 'success');
         });
 
-        document.getElementById('emergencyModal').addEventListener('click', function(e) {
-            if (e.target === this) {
-                closeEmergency();
-            }
-        });
+        function exportCsv() {
+            if (passengers.length === 0) return;
+            const header = 'nome,cpf';
+            const rows = passengers.map(p => `${p.nome},${sanitizeCpf(p.cpf)}`);
+            const csvContent = [header, ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'lista-passageiros.csv';
+            link.click();
+            URL.revokeObjectURL(url);
+            setMessage('Arquivo CSV gerado com sucesso.', 'success');
+        }
+
+        exportButton.addEventListener('click', exportCsv);
+
+        // Inicializa estado
+        updateCount();
+        renderList();
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97970343b4225442',t:'MTc1NjkyMTAyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
